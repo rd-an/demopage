@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RD 每日回報撰寫指南 | 團隊賦能手冊</title>
+    <style>
+        :root {
+            /* 企業色定義 */
+            --color-red: #E53935;       /* 重點、阻礙、強調 */
+            --color-yellow: #FFC107;    /* 提示、技巧、背景亮點 */
+            --color-blue: #039BE5;      /* 主色調、標題、完成項目 */
+            --color-gray-dark: #37474F; /* 主要文字 */
+            --color-gray-light: #ECEFF1;/* 背景底色 */
+            --color-white: #FFFFFF;
+            
+            --spacing-unit: 1rem;
+            --border-radius: 8px;
+            --box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Noto Sans TC", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--color-gray-dark);
+            background-color: var(--color-gray-light);
+            padding-bottom: 3rem;
+        }
+
+        /* Header Design */
+        header {
+            background: linear-gradient(135deg, var(--color-blue), #0277BD);
+            color: var(--color-white);
+            padding: 3rem 1rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Container */
+        .container {
+            max-width: 960px;
+            margin: -2rem auto 0;
+            padding: 0 1rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Sections & Cards */
+        section {
+            background: var(--color-white);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--box-shadow);
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: var(--color-blue);
+            border-bottom: 3px solid var(--color-yellow);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            margin: 1.5rem 0 0.8rem;
+            color: var(--color-gray-dark);
+            display: flex;
+            align-items: center;
+        }
+
+        h3::before {
+            content: '';
+            display: inline-block;
+            width: 6px;
+            height: 24px;
+            margin-right: 10px;
+            background-color: var(--color-red);
+            border-radius: 2px;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        ul, ol {
+            margin-bottom: 1rem;
+            padding-left: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Core Values Section (Cards Grid) */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .value-card {
+            background: #FAFAFA;
+            border-left: 5px solid var(--color-blue);
+            padding: 1.5rem;
+            border-radius: 4px;
+            transition: transform 0.2s;
+        }
+
+        .value-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .value-card h4 {
+            color: var(--color-blue);
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        /* 3 Pillars Styling */
+        .pillar-section h3.acc::before { background-color: var(--color-blue); }
+        .pillar-section h3.plan::before { background-color: var(--color-yellow); }
+        .pillar-section h3.block::before { background-color: var(--color-red); }
+
+        .tips-box {
+            background-color: #FFFDE7; /* Light Yellow */
+            border: 1px solid var(--color-yellow);
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+        
+        .tips-box strong {
+            color: #F57F17;
+        }
+
+        /* Comparison Table/List for Mistakes */
+        .comparison-item {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #E0E0E0;
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .bad-side, .good-side {
+            padding: 1.5rem;
+            flex: 1;
+        }
+
+        .bad-side {
+            background-color: #FFEBEE; /* Light Red */
+            border-bottom: 1px solid #E0E0E0;
+        }
+
+        .good-side {
+            background-color: #E3F2FD; /* Light Blue */
+        }
+
+        .bad-title { color: var(--color-red); font-weight: bold; display: block; margin-bottom: 0.5rem; }
+        .good-title { color: var(--color-blue); font-weight: bold; display: block; margin-bottom: 0.5rem; }
+
+        @media (min-width: 768px) {
+            .comparison-item {
+                flex-direction: row;
+            }
+            .bad-side {
+                border-bottom: none;
+                border-right: 1px solid #E0E0E0;
+            }
+        }
+
+        /* Principles Section */
+        .principle-list {
+            list-style: none;
+            padding: 0;
+            counter-reset: principle-counter;
+        }
+
+        .principle-list li {
+            position: relative;
+            padding-left: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .principle-list li::before {
+            counter-increment: principle-counter;
+            content: counter(principle-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2.5rem;
+            height: 2.5rem;
+            background-color: var(--color-gray-dark);
+            color: var(--color-white);
+            border-radius: 50%;
+            text-align: center;
+            line-height: 2.5rem;
+            font-weight: bold;
+        }
+
+        .principle-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--color-gray-dark);
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            color: #78909C;
+            font-size: 0.9rem;
+        }
+
+        /* Code/Tag styling */
+        .tag {
+            display: inline-block;
+            background-color: #EEEEEE;
+            color: #333;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 0.9em;
+        }
+        
+        .tag.at {
+            background-color: #E1F5FE;
+            color: #0288D1;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>RD 每日回報撰寫指南</h1>
+        <p>從「向上管理」轉向「團隊賦能」的高效協作手冊</p>
+    </header>
+
+    <div class="container">
+
+        <!-- 1. 核心價值 -->
+        <section>
+            <h2>1. 核心價值：為何而寫？</h2>
+            <p>每日回報不是流水帳，也不是對主管的彙報。它是團隊協作的引擎，旨在透過<strong>檢視 (Inspection)</strong> 與 <strong>預測 (Forecasting)</strong> 來優化績效。</p>
+            
+            <div class="grid-3">
+                <div class="value-card">
+                    <h4>提升透明度</h4>
+                    <p>及早暴露風險，讓技術障礙或進度延遲即時浮現，避免問題在專案後期才爆發。</p>
+                </div>
+                <div class="value-card">
+                    <h4>促進團隊協作</h4>
+                    <p>了解彼此困難，主動提供支援。將「各自為戰」轉變為「對共同目標負責」。</p>
+                </div>
+                <div class="value-card">
+                    <h4>強化自我檢視</h4>
+                    <p>從模糊的「我在做事」轉向清晰的「我完成了什麼」，培養精準的時間與產出管理能力。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. 黃金結構 -->
+        <section class="pillar-section">
+            <h2>2. 高效回報三大支柱</h2>
+            <p>標準化的結構能確保資訊清晰。請依循 Scrum 每日站立會議的核心邏輯：</p>
+
+            <h3 class="acc">今日已完成 (Accomplishments)</h3>
+            <p><strong>目標：</strong>總結具體產出與成果 (Sprint Goal 貢獻)，而非工作時長。</p>
+            <ul>
+                <li><strong>動詞開頭：</strong>使用 <span class="tag">完成</span>、<span class="tag">修復</span>、<span class="tag">建置</span>、<span class="tag">發布</span> 等強烈動詞。</li>
+                <li><strong>聚焦成果：</strong>描述可交付的里程碑 (如：完成 API 開發)，而非模糊活動 (如：在寫後端)。</li>
+            </ul>
+
+            <h3 class="plan">明日預計工作 (Planned Work)</h3>
+            <p><strong>目標：</strong>清晰陳述下一步，對齊團隊 Sprint 目標，建立協作預期。</p>
+            <ul>
+                <li><strong>具體明確：</strong>指出要處理哪個功能或 Ticket，避免「繼續開發」等模糊字眼。</li>
+                <li><strong>標示優先級：</strong>列出預估工時與重要性，展現自律與專業承諾。</li>
+            </ul>
+
+            <h3 class="block">阻礙與風險 (Blockers/Risks)</h3>
+            <p><strong>目標：</strong>最關鍵的部分。啟動集體智慧，回應變化。</p>
+            <ul>
+                <li><strong>明確求助對象：</strong>強制使用 <span class="tag at">@產品經理</span>、<span class="tag at">@QA</span> 等標記，確保問題被看見。</li>
+                <li><strong>目的導向：</strong>提出阻礙不是示弱，而是邀請團隊協助解決問題的專業表現。</li>
+            </ul>
+        </section>
+
+        <!-- 3. 常見錯誤與修正 -->
+        <section>
+            <h2>3. 避開溝通地雷</h2>
+            <p>別讓回報變成無效的垃圾郵件。以下是常見的「反模式」與修正對照：</p>
+
+            <div class="comparison-item">
+                <div class="bad-side">
+                    <span class="bad-title">❌ 流水帳報告 (Activity Reporting)</span>
+                    <p>「今天花了一下午研究 Library...」<br>「今天都在開會...」</p>
+                    <p><em>問題：缺乏可衡量的產出，資訊價值低。</em></p>
+                </div>
+                <div class="good-side">
+                    <span class="good-title">✅ 成果導向 (Result-Oriented)</span>
+                    <p>「<strong>完成</strong> OAuth2 技術評估，並產出結論文件。」<br>「<strong>確認</strong>了 3 個頁面的最終設計稿。」</p>
+                </div>
+            </div>
+
+            <div class="comparison-item">
+                <div class="bad-side">
+                    <span class="bad-title">❌ 進度模糊化 (Vague Progress)</span>
+                    <p>「差不多了...」<br>「快好了，大概 80%...」</p>
+                    <p><em>問題：隱藏風險與複雜性，誤導判斷。</em></p>
+                </div>
+                <div class="good-side">
+                    <span class="good-title">✅ 狀態二元化 (Binary Status)</span>
+                    <p>「核心邏輯<strong>已完成</strong>，剩下錯誤處理待辦。」<br>「API <strong>未完成</strong>，尚缺單元測試。」</p>
+                </div>
+            </div>
+
+            <div class="comparison-item">
+                <div class="bad-side">
+                    <span class="bad-title">❌ 向上級報告 (Reporting Up)</span>
+                    <p>語氣像是寫給老闆看的週報。</p>
+                    <p><em>問題：忽略主要讀者是「團隊同儕」，失去同步意義。</em></p>
+                </div>
+                <div class="good-side">
+                    <span class="good-title">✅ 同儕同步 (Peer-to-Peer Sync)</span>
+                    <p>心態設定：主管只是觀察者。內容聚焦於讓隊友知道如何配合你、何時可以接手。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 高效填寫技巧 -->
+        <section>
+            <h2>4. 專家技巧：品質提升關鍵</h2>
+            <ul class="principle-list">
+                <li>
+                    <span class="principle-title">量化成果 (Quantify Results)</span>
+                    <p>從「感覺」轉向「數據」。與其說「優化效能」，不如說「將延遲從 500ms 降至 200ms」。數字是專業的基石。</p>
+                </li>
+                <li>
+                    <span class="principle-title">提前預警 (Proactive Warning)</span>
+                    <p>從「救火」轉向「防火」。不要等卡死才說。例如：「注意到 API 文件更新，可能影響下週開發，明天會先評估。」</p>
+                </li>
+                <li>
+                    <span class="principle-title">保持一致性 (Maintain Consistency)</span>
+                    <p>固定時間、固定格式。這能培養團隊節奏感，並讓資訊提取變得直覺且高效。</p>
+                </li>
+            </ul>
+
+            <div class="tips-box">
+                <strong>💡 SMART 原則檢查表：</strong> 
+                撰寫時請自問，內容是否 具體(Specific)、可衡量(Measurable)、可達成(Achievable)、相關(Relevant)、有時限(Time-bound)？
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 RD 團隊協作與賦能中心</p>
+    </footer>
+
+</body>
+</html>
